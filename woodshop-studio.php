@@ -3,7 +3,7 @@
  * Plugin Name: Wood Shop Studio
  * Plugin URI: https://github.com/mahdione/woodshop-studio
  * Description: Homepage builder and theme customizer for the Wood Shop WordPress theme. Manage the hero slider, sections, products, menus, footer and request form from a single admin screen.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Requires at least: 6.5
  * Requires PHP: 8.0
  * Author: Mahdi Karimi
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WOODSHOP_STUDIO_VERSION', '1.1.1' );
+define( 'WOODSHOP_STUDIO_VERSION', '1.1.2' );
 define( 'WOODSHOP_STUDIO_FILE', __FILE__ );
 define( 'WOODSHOP_STUDIO_BASENAME', plugin_basename( __FILE__ ) );
 define( 'WOODSHOP_STUDIO_DIR', plugin_dir_path( __FILE__ ) );
@@ -27,7 +27,10 @@ define( 'WOODSHOP_STUDIO_OPTION', 'woodshop_studio' );
 require_once WOODSHOP_STUDIO_DIR . 'includes/class-admin.php';
 require_once WOODSHOP_STUDIO_DIR . 'includes/class-leads.php';
 require_once WOODSHOP_STUDIO_DIR . 'includes/class-portfolio.php';
-require_once WOODSHOP_STUDIO_DIR . 'includes/class-github-updater.php';
+
+if ( ! defined( 'WOODSHOP_STUDIO_EMBEDDED' ) ) {
+	require_once WOODSHOP_STUDIO_DIR . 'includes/class-github-updater.php';
+}
 
 /**
  * URL of a bundled theme image.
@@ -547,7 +550,11 @@ function woodshop_studio_media_url( $value, $size = 'full' ) {
 function woodshop_studio_boot() {
 	Woodshop_Studio_Admin::instance();
 }
-add_action( 'plugins_loaded', 'woodshop_studio_boot' );
+if ( defined( 'WOODSHOP_STUDIO_EMBEDDED' ) ) {
+	add_action( 'after_setup_theme', 'woodshop_studio_boot' );
+} else {
+	add_action( 'plugins_loaded', 'woodshop_studio_boot' );
+}
 
 /**
  * Add a settings shortcut on the plugins screen.
