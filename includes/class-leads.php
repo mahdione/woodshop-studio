@@ -50,7 +50,7 @@ add_action( 'init', 'woodshop_studio_register_requests' );
  */
 function woodshop_studio_store_lead( $data, $labels = array() ) {
 	$name  = isset( $data['name'] ) ? $data['name'] : '';
-	$email = isset( $data['email'] ) ? $data['email'] : '';
+	$phone = isset( $data['phone'] ) ? $data['phone'] : '';
 
 	$lines = array();
 
@@ -67,7 +67,7 @@ function woodshop_studio_store_lead( $data, $labels = array() ) {
 		array(
 			'post_type'    => 'woodshop_request',
 			'post_status'  => 'private',
-			'post_title'   => trim( $name . ' — ' . $email, ' —' ),
+			'post_title'   => trim( $name . ' — ' . $phone, ' —' ),
 			'post_content' => implode( "\n", $lines ),
 			'meta_input'   => array(
 				'_woodshop_request' => $data,
@@ -132,9 +132,8 @@ function woodshop_studio_request_columns( $columns ) {
 	$new = array(
 		'cb'      => $columns['cb'],
 		'title'   => __( 'Request', 'woodshop-studio' ),
-		'email'   => __( 'Email', 'woodshop-studio' ),
 		'phone'   => __( 'Phone', 'woodshop-studio' ),
-		'service' => __( 'Service', 'woodshop-studio' ),
+		'message' => __( 'Message', 'woodshop-studio' ),
 		'date'    => __( 'Received', 'woodshop-studio' ),
 	);
 
@@ -149,11 +148,17 @@ add_filter( 'manage_woodshop_request_posts_columns', 'woodshop_studio_request_co
  * @param int    $post_id Post ID.
  */
 function woodshop_studio_request_column_content( $column, $post_id ) {
-	if ( ! in_array( $column, array( 'email', 'phone', 'service' ), true ) ) {
+	if ( ! in_array( $column, array( 'phone', 'message' ), true ) ) {
 		return;
 	}
 
-	$data = get_post_meta( $post_id, '_woodshop_request', true );
-	echo esc_html( is_array( $data ) && isset( $data[ $column ] ) ? (string) $data[ $column ] : '—' );
+	$data  = get_post_meta( $post_id, '_woodshop_request', true );
+	$value = is_array( $data ) && isset( $data[ $column ] ) ? (string) $data[ $column ] : '—';
+
+	if ( 'message' === $column && '—' !== $value ) {
+		$value = wp_trim_words( $value, 10, '…' );
+	}
+
+	echo esc_html( $value );
 }
 add_action( 'manage_woodshop_request_posts_custom_column', 'woodshop_studio_request_column_content', 10, 2 );

@@ -675,6 +675,18 @@ class Woodshop_Studio_Admin {
 							array( 'key' => 'cta.error', 'type' => 'textarea', 'label' => __( 'Error message', 'woodshop-studio' ) ),
 						),
 					),
+					array(
+						'title'  => __( 'Form fields', 'woodshop-studio' ),
+						'desc'   => __( 'Every form on the site uses the same three fields. Edit their labels and placeholders here.', 'woodshop-studio' ),
+						'fields' => array(
+							array( 'key' => 'form.name_label', 'type' => 'text', 'label' => __( 'Name label', 'woodshop-studio' ) ),
+							array( 'key' => 'form.name_placeholder', 'type' => 'text', 'label' => __( 'Name placeholder', 'woodshop-studio' ) ),
+							array( 'key' => 'form.phone_label', 'type' => 'text', 'label' => __( 'Phone label', 'woodshop-studio' ) ),
+							array( 'key' => 'form.phone_placeholder', 'type' => 'text', 'label' => __( 'Phone placeholder', 'woodshop-studio' ) ),
+							array( 'key' => 'form.message_label', 'type' => 'text', 'label' => __( 'Message label', 'woodshop-studio' ) ),
+							array( 'key' => 'form.message_placeholder', 'type' => 'text', 'label' => __( 'Message placeholder', 'woodshop-studio' ) ),
+						),
+					),
 				),
 			),
 			'page_about'   => array(

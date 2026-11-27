@@ -3,7 +3,7 @@
  * Plugin Name: Wood Shop Studio
  * Plugin URI: https://github.com/mahdione/woodshop-studio
  * Description: Homepage builder and theme customizer for the Wood Shop WordPress theme. Manage the hero slider, sections, products, menus, footer and request form from a single admin screen.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.5
  * Requires PHP: 8.0
  * Author: Mahdi Karimi
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WOODSHOP_STUDIO_VERSION', '1.1.0' );
+define( 'WOODSHOP_STUDIO_VERSION', '1.1.1' );
 define( 'WOODSHOP_STUDIO_FILE', __FILE__ );
 define( 'WOODSHOP_STUDIO_BASENAME', plugin_basename( __FILE__ ) );
 define( 'WOODSHOP_STUDIO_DIR', plugin_dir_path( __FILE__ ) );
@@ -381,6 +381,14 @@ function woodshop_studio_defaults() {
 			'recipient'       => '',
 			'success'         => 'از درخواست شما سپاسگزاریم. به‌زودی با شما تماس می‌گیریم.',
 			'error'           => 'مشکلی پیش آمد. لطفاً فیلدهای الزامی را بررسی کنید و دوباره تلاش کنید.',
+		),
+		'form'         => array(
+			'name_label'          => 'نام و نام خانوادگی',
+			'name_placeholder'    => 'نام و نام خانوادگی',
+			'phone_label'         => 'شماره تماس',
+			'phone_placeholder'   => 'شماره تماس',
+			'message_label'       => 'پیام شما',
+			'message_placeholder' => 'پیام شما',
 		),
 		'page_about'   => array(
 			'eyebrow'      => 'درباره ما',

@@ -10,6 +10,7 @@ A self-contained homepage builder and customizer for the **Wood Shop** theme. No
 - Dynamic menu selectors for the header and both footer columns.
 - Section visibility switches.
 - Quote requests stored under **Wood Shop → Requests**, with email delivery as a bonus.
+- A three-field request form on every page: full name, phone number and message. Labels and placeholders are editable in the **Request Form** tab.
 - Reset to demo content.
 - Capability and nonce checks on every save.
 - Sanitisation by field type: text, textarea, URL, email, number, select, media, category list and repeater rows.
